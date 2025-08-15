@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>FAKEREELS — Dopamine Reset</title>
+
+<!-- PWA manifest -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e0e10" />
+
+<!-- Minimal, responsive styles -->
+<style>
+  :root{
+    --bg:#0e0e10; --bg-soft:#141416; --text:#eaf0f6; --muted:#9aa4ad; --accent:#9b87f5;
+  }
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;overflow:hidden}
+  /* App bar */
+  .appbar{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;z-index:50;backdrop-filter:blur(6px)}
+  .logo{font-weight:800;font-size:15px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03)}
+  .controls{display:flex;gap:8px;align-items:center}
+  .chip{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);font-size:13px;cursor:pointer}
+
+  /* Feed */
+  .feed{position:relative;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+  .card{position:relative;height:100vh;scroll-snap-align:start;display:grid;place-items:center;overflow:hidden}
+  .grad{position:absolute;inset:0;background:
+    radial-gradient(900px 600px at 80% 10%, rgba(155,135,245,0.14), transparent 20%),
+    radial-gradient(700px 500px at 10% 90%, rgba(125,211,252,0.08), transparent 25%),
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+    animation:drift 26s ease-in-out infinite alternate;filter:saturate(.95)}
+  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-3%,0) scale(1.02)}}
+
+  /* Center calm area */
+  .calm {
+    z-index:6; width:min(84vmin,520px); height:min(84vmin,520px); border-radius:999px;
+    display:grid;place-items:center;text-align:center;padding:18px;backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.05); background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+    box-shadow:0 10px 30px rgba(0,0,0,0.45)
+  }
+  .breathPulse{position:absolute;inset:0;border-radius:999px;filter:blur(8px);animation:breathe 8s ease-in-out infinite}
+  @keyframes breathe{0%{transform:scale(.86);opacity:.7}50%{transform:scale(1.04);opacity:1}100%{transform:scale(.86);opacity:.7}}
+  .calm h2{margin:0;font-size:clamp(18px,3.2vw,26px)}
+  .calm p{margin-top:8px;color:var(--muted);font-size:13px}
+
+  /* Right action rail */
+  .rail{position:absolute;right:clamp(8px,3.5vw,22px);bottom:110px;display:flex;flex-direction:column;gap:14px;align-items:center;z-index:8}
+  .rail .btn{width:54px;height:54px;border-radius:12px;background:rgba(0,0,0,0.38);display:grid;place-items:center;border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(8px);cursor:pointer}
+  .rail .count{margin-top:-6px;font-size:12px;color:var(--muted);text-align:center}
+
+  /* Bottom meta */
+  .meta{position:absolute;left:clamp(10px,4vw,22px);right:clamp(92px,16vw,150px);bottom:28px;z-index:8}
+  .handle{font-weight:700}
+  .caption{color:var(--muted);margin-top:6px;font-size:14px}
+
+  /* Nudger Overlay */
+  .nudger{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.56);z-index:90}
+  .nudgerCard{background:var(--bg-soft);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);width:min(92vw,520px)}
+  .row{display:flex;gap:10px;margin-top:12px}
+
+  /* Small screens tweaks */
+  @media (max-width:520px){
+    .rail .btn{width:46px;height:46px;border-radius:10px}
+    .calm{width:min(78vmin,360px);height:min(78vmin,360px)}
+    .appbar{padding
